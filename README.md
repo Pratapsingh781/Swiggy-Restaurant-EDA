@@ -6,11 +6,11 @@ Independent exploratory analysis of a historical restaurant-listing dataset acro
 
 ## Notebook
 
-[Open the analysis notebook](Swiggy_EDA.ipynb) to view original saved tables and charts. The original source file, `swiggy.csv`, is currently missing from the repository and the exact source attribution has not been confirmed. Saved outputs are historical evidence, not a verified fresh rerun. No replacement dataset has been fabricated.
+[Open the analysis notebook](Swiggy_EDA.ipynb) to view freshly executed tables and regenerated charts. The included matching public [swiggy.csv](data/swiggy.csv) was recovered from a public mirror of the [Swiggy Restaurants dataset by Abhijit Dahatonde](https://www.kaggle.com/datasets/abhijitdahatonde/swiggy-restuarant-dataset). Its 8,680 × 10 shape, preview, descriptive statistics and city-level aggregates match the original notebook outputs. All 24 code cells were freshly executed in a Python headless notebook-compatible runner against this copy. The original local CSV was unavailable, so byte-for-byte identity with it cannot be proven. See [data provenance](data/README.md).
 
-## Dataset and saved results
+## Dataset and verified results
 
-| Metric | Recorded result |
+| Metric | Verified result |
 |---|---:|
 | Listings | 8,680 |
 | Columns | 10 |
@@ -21,12 +21,14 @@ Independent exploratory analysis of a historical restaurant-listing dataset acro
 | Mean rating | 3.66 |
 | Median reported delivery time | 53 min |
 | Mean reported delivery time | 53.97 min |
-| Exact duplicate rows reported | 0 |
-| Null cells reported | 0 |
+| Exact duplicate rows | 0 |
+| Null cells | 0 |
+| Unique IDs | 8,680 |
+| Zero-price records | 5 |
 
-Fields include ID, restaurant name, area, city, reported price, average rating, total ratings, food-type labels, address and reported delivery time. The grain is a listing, not a confirmed unique restaurant. ID uniqueness and zero-price rows require the original CSV for validation.
+Fields include ID, restaurant name, area, city, reported price, average rating, total ratings, food-type labels, address and reported delivery time. The grain is a listing with a unique source ID, not a confirmed unique restaurant business. Five zero-price listings are retained for investigation.
 
-## City comparison (saved notebook output)
+## City comparison (verified notebook output)
 
 | City | Listings | Mean rating | Mean price (₹) | Mean reported delivery time (min) |
 |---|---:|---:|---:|---:|
@@ -45,19 +47,17 @@ Fields include ID, restaurant name, area, city, reported price, average rating, 
 - Kolkata has the most sampled listings and highest mean reported delivery time; Chennai has the highest mean rating.
 - The reported price median is ₹300, with a ₹200–₹400 interquartile range; zero values need investigation.
 - The reported delivery-time interquartile range is 44–64 minutes, with a range of 20–109 minutes.
-- The most common exact food-type string is Indian (389 listings). Multiple cuisine labels can coexist; complete-string counts cannot establish individual cuisine popularity or customer demand.
-- Price and rating scatterplots are descriptive; no causal relationship is established. Rating clusters around 2.9 may require source-quality investigation.
+- The most common exact food-type string is Indian (389 listings). After splitting comma-separated tags and counting each tag once per listing, Chinese (2,588), North Indian (1,921) and Indian (1,772) are the most frequent separate tags. Multi-label listing counts are not orders, consumer demand or mutually exclusive categories; labels with ambiguous space-separated combinations are left intact.
+- Price and rating have a weak positive Spearman rank correlation (0.101); reported delivery time and rating have a weak negative correlation (-0.132). These are sample associations, not causal effects. Rating clusters around 2.9 warrant investigation.
 - No orders, revenue, current live listings or verified delivery performance are available.
 
-## Reproduce after adding the original CSV
+## Reproduce locally
 
-1. Place the original `swiggy.csv` in the root or `data/` directory. Confirm it matches the saved 8,680 × 10 source shape and document the original source/license.
+1. Download or clone the repository; the matching source CSV is in `data/swiggy.csv`.
 2. Install dependencies: `python -m pip install -r requirements.txt`.
 3. Launch Jupyter: `jupyter notebook Swiggy_EDA.ipynb`.
-4. Run the notebook from top to bottom, including the optional quality, cuisine-tag and correlation cells. Compare fresh output to the saved historical results.
-
-The optional follow-up is provided as code only; its output has not been generated without the data.
+4. Run the notebook from top to bottom, including quality, cuisine-tag and correlation analysis. Review the outputs; the notebook was independently executed against the included copy.
 
 ## Skills demonstrated
 
-Data inspection, grouping, descriptive statistics, histograms, bar and scatter plots, geographical comparison and interpretation. Follow-up work uses multi-label normalization and correlation with explicit data-quality checks.
+Data inspection, grouping, descriptive statistics, histograms, bar and scatter plots, geographical comparison and interpretation. Multi-label normalization and Spearman correlation with explicit data-quality checks are also demonstrated.
